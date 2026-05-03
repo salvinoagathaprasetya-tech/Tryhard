@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Vinn TRYHARD - Jadwal Latihan Free Fire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', 'Arial', sans-serif;
+            background: #0f0f1a;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* JUDUL UTAMA */
+        .main-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .main-title h1 {
+            font-size: 85px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 5px;
+        }
+
+        /* Tombol besar */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-bottom: 45px;
+        }
+
+        .btn-big {
+            padding: 18px 55px;
+            font-size: 32px;
+            font-weight: bold;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: inherit;
+            letter-spacing: 2px;
+        }
+
+        .btn-tryhard {
+            background: linear-gradient(135deg, #1e2a47, #0f172a);
+            color: #7dd3fc;
+            border: 2px solid #38bdf8;
+        }
+
+        .btn-tryhard:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #2a3a60, #1a2340);
+            box-shadow: 0 0 20px #38bdf8;
+        }
+
+        .btn-hasil {
+            background: linear-gradient(135deg, #1e3a3a, #0f2c2c);
+            color: #99f6e4;
+            border: 2px solid #2dd4bf;
+        }
+
+        .btn-hasil:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #2a4f4f, #1a3a3a);
+            box-shadow: 0 0 20px #2dd4bf;
+        }
+
+        /* Panel tabel */
+        .panel {
+            background: #1a1a2e;
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #2d2d4a;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .panel-title {
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 8px solid;
+        }
+
+        .panel-tryhard .panel-title {
+            color: #7dd3fc;
+            border-left-color: #38bdf8;
+        }
+
+        .panel-hasil .panel-title {
+            color: #99f6e4;
+            border-left-color: #2dd4bf;
+        }
+
+        /* Tabel styling */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #e2e8f0;
+            font-size: 18px;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 18px 12px;
+            text-align: center;
+            border-bottom: 1px solid #2d2d4a;
+            vertical-align: middle;
+        }
+
+        .schedule-table th {
+            background: #0f0f1a;
+            font-weight: 700;
+            font-size: 20px;
+            color: #cbd5e6;
+        }
+
+        .day-name {
+            font-weight: bold;
+            background: #252540;
+            font-size: 19px;
+            color: #ffffff;
+        }
+
+        /* kontrol + dan - */
+        .winlose-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #0f0f1a;
+            padding: 6px 15px;
+            border-radius: 50px;
+        }
+
+        .winlose-control button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-dec {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-inc {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-dec:hover { background: #ef4444; transform: scale(1.05); }
+        .btn-inc:hover { background: #34d399; transform: scale(1.05); }
+
+        .winlose-value {
+            min-width: 55px;
+            font-weight: bold;
+            font-size: 24px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .btn-lock {
+            background: #3b82f6;
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .btn-lock:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+        }
+
+        .locked-badge {
+            background: #10b981;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: bold;
+            display: inline-block;
+            color: white;
+        }
+
+        .btn-minggu {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            border: none;
+            padding: 16px 40px;
+            font-size: 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            margin-top: 30px;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn-minggu:hover {
+            transform: scale(1.01);
+            box-shadow: 0 0 20px #8b5cf6;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+            color: #e2e8f0;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 14px 10px;
+            border: 1px solid #2d2d4a;
+            text-align: center;
+        }
+
+        .history-table th {
+            background: #0f0f1a;
+            font-weight: bold;
+            font-size: 17px;
+            color: #cbd5e6;
+        }
+
+        .scrollable-table {
+            overflow-x: auto;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        /* Tombol Musik */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a1a2e;
+            border: 2px solid #7dd3fc;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            cursor: pointer;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .music-control:hover {
+            transform: scale(1.1);
+            background: #2a3a60;
+        }
+
+        @media (max-width: 800px) {
+            .btn-big { font-size: 22px; padding: 12px 30px; }
+            .main-title h1 { font-size: 52px; letter-spacing: 3px; }
+            .schedule-table th, .schedule-table td { padding: 12px 6px; font-size: 13px; }
+            .winlose-control button { width: 32px; height: 32px; font-size: 18px; }
+            .winlose-value { min-width: 45px; font-size: 18px; }
+            .panel-title { font-size: 24px; }
+            .music-control { width: 45px; height: 45px; font-size: 22px; bottom: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="main-title">
+        <h1>✦ Vinn TRYHARD ✦</h1>
+    </div>
+
+    <div class="button-group">
+        <button class="btn-big btn-tryhard" id="btnTryhard">🔥 TRYHARD</button>
+        <button class="btn-big btn-hasil" id="btnHasilTryhard">📋 HASIL TRYHARD</button>
+    </div>
+
+    <!-- Panel TRYHARD -->
+    <div id="panelTryhard" class="panel panel-tryhard" style="display: none;">
+        <div class="panel-title">📅 JADWAL TRYHARD - MINGGU INI</div>
+        <div style="overflow-x: auto;">
+            <table class="schedule-table" id="activeTable">
+                <thead>
+                    <tr><th>HARI</th><th>WIN</th><th>LOSE</th><th>STATUS</th><th>AKSI</th></tr>
+                </thead>
+                <tbody id="activeTableBody"></tbody>
+            </table>
+        </div>
+        <button class="btn-minggu" id="nextWeekBtn">➡️ MINGGU BERIKUTNYA ⬅️</button>
+        <div style="margin-top: 15px; font-size: 14px; color: #94a3b8; text-align: center;">🔒 Kunci setiap hari setelah selesai | 💾 Data tersimpan otomatis</div>
+    </div>
+
+    <!-- Panel HASIL TRYHARD -->
+    <div id="panelHasil" class="panel panel-hasil" style="display: none;">
+        <div class="panel-title">🏆 HASIL TRYHARD - PERBANDINGAN MINGGU</div>
+        <div class="scrollable-table">
+            <table class="history-table" id="historyTable">
+                <thead>
+                    <tr><th>Minggu ke-</th><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th><th>Jumat</th><th>Sabtu</th><th>Minggu</th></tr>
+                </thead>
+                <tbody id="historyBody">
+                    <tr><td colspan="8" style="text-align:center;">📭 Belum ada data. Selesaikan minggu pertama dulu.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <footer>✦ Vinn TRYHARD | Free Fire 2018 ✦</footer>
+</div>
+
+<!-- Tombol Musik Pojok Kanan Bawah -->
+<div id="musicBtn" class="music-control">
+    🔈
+</div>
+
+<!-- Audio dengan file MP3 yang Anda kirim -->
+<audio id="bgMusic" loop>
+    <source src="ssstik.io_1777822018717.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung elemen audio.
+</audio>
+
+<script>
+    // ======================== MUSIK AUTO PLAY ========================
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    let musicStarted = false;
+    
+    // Fungsi untuk memulai musik (auto play setelah interaksi pertama)
+    function startMusic() {
+        if (!musicStarted) {
+            bgMusic.play().then(() => {
+                musicStarted = true;
+                musicBtn.textContent = '🔊';
+                musicBtn.style.opacity = '1';
+            }).catch(err => {
+                console.log("Auto play perlu interaksi manual");
+                musicBtn.textContent = '🎵';
+            });
+        }
+    }
+    
+    // Tombol musik manual (jika auto play gagal atau ingin pause/play)
+    musicBtn.addEventListener('click', () => {
+        if (!musicStarted) {
+            bgMusic.play();
+            musicStarted = true;
+            musicBtn.textContent = '🔊';
+        } else {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.textContent = '🔊';
+            } else {
+                bgMusic.pause();
+                musicBtn.textContent = '🔈';
+            }
+        }
+    });
+    
+    // Auto play dimulai saat pengguna klik pertama kali di halaman
+    document.body.addEventListener('click', function initAutoPlay() {
+        startMusic();
+        document.body.removeEventListener('click', initAutoPlay);
+    }, { once: true });
+    
+    // ======================== DATA & FUNGSI JADWAL ========================
+    const days = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+    let currentWeek = [];
+    let historyWeeks = [];
+
+    const STORAGE_CURRENT = "vinn_tryhard_currentWeek";
+    const STORAGE_HISTORY = "vinn_tryhard_history";
+
+    function loadData() {
+        const storedCurrent = localStorage.getItem(STORAGE_CURRENT);
+        if(storedCurrent) {
+            currentWeek = JSON.parse(storedCurrent);
+        } else {
+            currentWeek = days.map(() => ({ win: 0, lose: 0, locked: false }));
+        }
+        const storedHistory = localStorage.getItem(STORAGE_HISTORY);
+        if(storedHistory) {
+            historyWeeks = JSON.parse(storedHistory);
+        } else {
+            historyWeeks = [];
+        }
+    }
+
+    function saveCurrentWeek() { localStorage.setItem(STORAGE_CURRENT, JSON.stringify(currentWeek)); }
+    function saveHistory() { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyWeeks)); }
+
+    function renderActiveTable() {
+        const tbody = document.getElementById("activeTableBody");
+        if(!tbody) return;
+        tbody.innerHTML = "";
+        for(let i=0; i<days.length; i++) {
+            const data = currentWeek[i];
+            const row = tbody.insertRow();
+            const tdDay = row.insertCell(0);
+            tdDay.textContent = days[i];
+            tdDay.className = "day-name";
+            
+            // WIN
+            const tdWin = row.insertCell(1);
+            const winDiv = document.createElement("div");
+            winDiv.className = "winlose-control";
+            const btnMinusW = document.createElement("button");
+            btnMinusW.textContent = "-";
+            btnMinusW.className = "btn-dec";
+            const winSpan = document.createElement("span");
+            winSpan.className = "winlose-value";
+            winSpan.textContent = data.win;
+            const btnPlusW = document.createElement("button");
+            btnPlusW.textContent = "+";
+            btnPlusW.className = "btn-inc";
+            if(!data.locked) {
+                btnMinusW.onclick = (idx => () => { if(currentWeek[idx].win>0 && !currentWeek[idx].locked) { currentWeek[idx].win--; saveCurrentWeek(); renderActiveTable(); } })(i);
+                btnPlusW.onclick = (idx => () => { if(!currentWeek[idx].locked) { currentWeek[idx].win++; saveCurrentWeek(); renderActiveTable(); } })(i);
+            } else {
+                btnMinusW.disabled = true;
+                btnPlusW.disabled = true;
+            }
+            winDiv.append(btnMinusW, winSpan, btnPlusW);
+            tdWin.appendChild(winDiv);
+            
+            // LOSE
+            const tdLose = row.insertCell(2);
+            const loseDiv = document.createElement("div");
+            loseDiv.className = "winlose-control";
+            const btnMinusL = document.createElement("button");
+            btnMinusL.textContent = "-";
+            btnMinusL.className = "btn-dec";
+            const loseSpan = document.createElement("span");
+            loseSpan.className = "winlose-value";
+            loseSpan.textContent = data.lose;
+            const btnPlusL = document.createElement("button");
+            btnPlusL.textContent = "+";
+            btnPlusL.className = "btn-inc";
+            if(!data.locked) {
+                btnMinusL.onclick = (idx => () => { if(currentWeek[idx].lose>0 && !currentWeek[idx].locked) { currentWeek[idx].lose--; saveCurrentWeek(); renderActiveTable(); } })(i);
+                btnPlusL.onclick = (idx => () => { if(!currentWeek[idx].locked) { currentWeek[idx].lose++; saveCurrentWeek(); renderActiveTable(); } })(i);
+            } else {
+                btnMinusL.disabled = true;
+                btnPlusL.disabled = true;
+            }
+            loseDiv.append(btnMinusL, loseSpan, btnPlusL);
+            tdLose.appendChild(loseDiv);
+            
+            // STATUS
+            const tdStatus = row.insertCell(3);
+            tdStatus.innerHTML = data.locked ? '<span class="locked-badge">🔒 Terkunci</span>' : '<span style="color:#facc15;">🔓 Belum</span>';
+            
+            // AKSI
+            const tdAction = row.insertCell(4);
+            const lockBtn = document.createElement("button");
+            lockBtn.textContent = data.locked ? "✅ Selesai" : "🔒 Kunci";
+            lockBtn.className = "btn-lock";
+            if(!data.locked) {
+                lockBtn.onclick = (idx => () => { if(!currentWeek[idx].locked) { currentWeek[idx].locked = true; saveCurrentWeek(); renderActiveTable(); } })(i);
+            } else {
+                lockBtn.disabled = true;
+                lockBtn.style.opacity = "0.6";
+            }
+            tdAction.appendChild(lockBtn);
+        }
+    }
+
+    function renderHistoryTable() {
+        const tbody = document.getElementById("historyBody");
+        if(!tbody) return;
+        if(historyWeeks.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">📭 Belum ada minggu yang tersimpan. Klik "MINGGU BERIKUTNYA" untuk menyimpan.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = "";
+        for(let w=0; w<historyWeeks.length; w++) {
+            const week = historyWeeks[w];
+            const row = tbody.insertRow();
+            row.insertCell(0).textContent = `Minggu ${week.weekNumber}`;
+            for(let d=0; d<days.length; d++) {
+                row.insertCell(d+1).textContent = `W:${week.daysData[d].win} L:${week.daysData[d].lose}`;
+            }
+        }
+    }
+
+    function saveCurrentToHistoryAndReset() {
+        const daysDataToSave = currentWeek.map(day => ({ win: day.win, lose: day.lose }));
+        historyWeeks.push({ weekNumber: historyWeeks.length + 1, daysData: daysDataToSave });
+        saveHistory();
+        currentWeek = days.map(() => ({ win: 0, lose: 0, locked: false }));
+        saveCurrentWeek();
+        renderActiveTable();
+        renderHistoryTable();
+    }
+
+    function setupUI() {
+        const btnTry = document.getElementById("btnTryhard");
+        const btnHasil = document.getElementById("btnHasilTryhard");
+        const panelTry = document.getElementById("panelTryhard");
+        const panelHasil = document.getElementById("panelHasil");
+        
+        btnTry.onclick = () => {
+            panelTry.style.display = "block";
+            panelHasil.style.display = "none";
+            renderActiveTable();
+        };
+        btnHasil.onclick = () => {
+            panelHasil.style.display = "block";
+            panelTry.style.display = "none";
+            renderHistoryTable();
+        };
+        document.getElementById("nextWeekBtn").onclick = () => {
+            if(confirm("Simpan minggu ini ke arsip dan lanjut ke minggu berikutnya?")) {
+                saveCurrentToHistoryAndReset();
+            }
+        };
+    }
+
+    function init() {
+        loadData();
+        renderActiveTable();
+        renderHistoryTable();
+        setupUI();
+        document.getElementById("panelTryhard").style.display = "none";
+        document.getElementById("panelHasil").style.display = "none";
+    }
+    init();
+</script>
+</body>
+</html>
